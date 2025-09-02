@@ -1,0 +1,123 @@
+[tool.poetry]
+name = "flask-mastering-project"
+version = "0.1.0"
+description = "Flask mastering web development project with comprehensive testing infrastructure"
+authors = ["Developer <dev@example.com>"]
+readme = "README.md"
+packages = []
+
+[tool.poetry.dependencies]
+python = "^3.8"
+Flask = "^2.3.0"
+alembic = "^1.7.7"
+amqp = "^5.1.1"
+celery = "^5.2.0"
+cssmin = "^0.2.0"
+Fabric = "^2.7.1"
+Flask-Admin = "^1.6.0"
+Flask-Assets = "^2.0"
+Flask-Bcrypt = "^0.7.1"
+Flask-Cache = "^0.13.1"
+Flask-Celery-Helper = "^1.1.0"
+Flask-DebugToolbar = "^0.13.1"
+Flask-Login = "^0.6.2"
+Flask-Mail = "^0.9.1"
+Flask-Migrate = "^3.1.0"
+flask-mongoengine = "^1.0.0"
+Flask-OAuth = "^0.12"
+Flask-OpenID = "^1.3.0"
+Flask-Principal = "^0.4.0"
+Flask-RESTful = "^0.3.9"
+Flask-Script = "^2.0.6"
+Flask-SQLAlchemy = "^3.0.0"
+Flask-WTF = "^1.0.1"
+Jinja2 = "^3.1.2"
+jsmin = "^3.0.1"
+mongoengine = "^0.24.2"
+python-openid = "^2.2.5"
+selenium = "^4.5.0"
+SQLAlchemy = "^2.0.0"
+uWSGI = "^2.0.20"
+webassets = "^2.0"
+Werkzeug = "^2.2.2"
+WTForms = "^3.0.1"
+itsdangerous = "^2.1.2"
+
+[tool.poetry.group.test.dependencies]
+pytest = "^7.2.0"
+pytest-cov = "^4.0.0"
+pytest-mock = "^3.10.0"
+coverage = "^6.5.0"
+mccabe = "^0.7.0"
+flake8 = "^5.0.4"
+
+[tool.poetry.scripts]
+test = "pytest:main"
+tests = "pytest:main"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "--verbose",
+    "--tb=short",
+    "--cov=webapp",
+    "--cov-branch",
+    "--cov-report=term-missing:skip-covered",
+    "--cov-report=html:htmlcov",
+    "--cov-report=xml",
+    "--cov-fail-under=80"
+]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+markers = [
+    "unit: marks tests as unit tests (deselect with '-m \"not unit\"')",
+    "integration: marks tests as integration tests (deselect with '-m \"not integration\"')",
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')"
+]
+
+[tool.coverage.run]
+source = ["webapp", "Chapter*/"]
+omit = [
+    "*/tests/*",
+    "*/migrations/*",
+    "*/venv/*",
+    "*/.venv/*",
+    "*/static/*",
+    "*/templates/*",
+    "*/__pycache__/*",
+    "*/node_modules/*",
+    "manage.py",
+    "celery_runner.py",
+    "setup.py",
+    "*/Flask-*/",
+    "*/build/*",
+    "*/dist/*"
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if settings.DEBUG",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:"
+]
+show_missing = true
+precision = 2
+
+[tool.coverage.html]
+directory = "htmlcov"
+
+[tool.coverage.xml]
+output = "coverage.xml"
